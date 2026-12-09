@@ -1,0 +1,30 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: bandit
+        name: bandit
+        entry: uv run bandit -c pyproject.toml -r src
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: semgrep
+        name: semgrep (if installed)
+        entry: bash -c 'command -v semgrep >/dev/null 2>&1 && semgrep --config auto --error src || echo "semgrep not installed, skipping"'
+        language: system
+        types: [python]
+        pass_filenames: false

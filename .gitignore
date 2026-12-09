@@ -1,0 +1,17 @@
+.venv/
+.claude/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# secrets — never commit these. Real config lives outside the repo (see docs/runbook.md);
+# these patterns are a safety net in case a copy ends up in the checkout.
+.env
+.env.*
+!.env.example
+secrets/
+*firebase*service*account*.json
+*.pem
+*.key

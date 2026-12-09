@@ -1,0 +1,45 @@
+[project]
+name = "polar-plan-sign"
+version = "0.1.0"
+description = "Desk LED sign: this week's training goal, a goal-of-the-day nudge, and a learning nugget"
+readme = "README.md"
+authors = [
+    { name = "Alex" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.43.91",
+    "firebase-admin>=7.5.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.23,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "moto[dynamodb]>=5.2.7",
+    "mypy>=2.3.1",
+    "ruff>=0.16.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["rgbmatrix", "rgbmatrix.*", "boto3", "boto3.*", "botocore", "botocore.*", "firebase_admin", "firebase_admin.*"]
+ignore_missing_imports = true
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+

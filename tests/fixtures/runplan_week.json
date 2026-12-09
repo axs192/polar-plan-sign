@@ -1,0 +1,207 @@
+{
+  "name": "Base week 1",
+  "sessions": [
+    {
+      "id": "s-20261020-a",
+      "date": "2026-10-20",
+      "startTime": "07:00",
+      "sport": "running",
+      "name": "Easy run",
+      "description": "Conversational pace.",
+      "status": "planned",
+      "version": 1,
+      "steps": [
+        {
+          "kind": "segment",
+          "name": "Warm-up",
+          "seconds": 600,
+          "zone": {
+            "lower": 1,
+            "upper": 2
+          }
+        },
+        {
+          "kind": "segment",
+          "name": "Run",
+          "seconds": 1800,
+          "zone": {
+            "lower": 2,
+            "upper": 2
+          }
+        },
+        {
+          "kind": "segment",
+          "name": "Cool-down",
+          "seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "s-20261021-a",
+      "date": "2026-10-21",
+      "startTime": "07:00",
+      "sport": "running",
+      "name": "Norwegian 4x4 (Helgerud Protocol)",
+      "description": "Conversational pace.",
+      "status": "planned",
+      "version": 3,
+      "steps": [
+        {
+          "kind": "segment",
+          "name": "Warm-up",
+          "seconds": 900,
+          "zone": {
+            "lower": 1,
+            "upper": 2
+          }
+        },
+        {
+          "kind": "segment",
+          "name": "Warm-up",
+          "seconds": 300
+        },
+        {
+          "kind": "repeat",
+          "count": 4,
+          "steps": [
+            {
+              "kind": "segment",
+              "name": "Work",
+              "seconds": 240,
+              "zone": {
+                "lower": 5,
+                "upper": 5
+              }
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "name": "Recovery",
+              "seconds": 180,
+              "zone": {
+                "lower": 2,
+                "upper": 2
+              }
+            }
+          ]
+        },
+        {
+          "kind": "segment",
+          "name": "Cool-down",
+          "seconds": 600,
+          "zone": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "s-20261022-a",
+      "date": "2026-10-22",
+      "startTime": "07:00",
+      "sport": "running",
+      "name": "2x(6x 30/30)",
+      "description": "Conversational pace.",
+      "status": "planned",
+      "version": 1,
+      "steps": [
+        {
+          "kind": "segment",
+          "name": "Warm-up",
+          "seconds": 600,
+          "zone": {
+            "lower": 1,
+            "upper": 2
+          }
+        },
+        {
+          "kind": "repeat",
+          "count": 2,
+          "steps": [
+            {
+              "kind": "repeat",
+              "count": 6,
+              "steps": [
+                {
+                  "kind": "segment",
+                  "name": "Work",
+                  "seconds": 30,
+                  "zone": {
+                    "lower": 4,
+                    "upper": 5
+                  }
+                },
+                {
+                  "kind": "segment",
+                  "name": "Recovery",
+                  "seconds": 30,
+                  "zone": {
+                    "lower": 1,
+                    "upper": 2
+                  }
+                }
+              ]
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "name": "Recovery",
+              "seconds": 180,
+              "zone": {
+                "lower": 1,
+                "upper": 1
+              }
+            }
+          ]
+        },
+        {
+          "kind": "segment",
+          "name": "Cool-down",
+          "seconds": 600,
+          "zone": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "s-20261023-a",
+      "date": "2026-10-23",
+      "startTime": "07:00",
+      "sport": "running",
+      "name": "Easy run",
+      "description": "Conversational pace.",
+      "status": "skipped",
+      "version": 2,
+      "steps": [
+        {
+          "kind": "segment",
+          "name": "Warm-up",
+          "seconds": 600,
+          "zone": {
+            "lower": 1,
+            "upper": 2
+          }
+        },
+        {
+          "kind": "segment",
+          "name": "Run",
+          "seconds": 1800,
+          "zone": {
+            "lower": 2,
+            "upper": 2
+          }
+        },
+        {
+          "kind": "segment",
+          "name": "Cool-down",
+          "seconds": 300
+        }
+      ]
+    }
+  ]
+}
