@@ -206,6 +206,21 @@ git push -u origin main
 If a secret is ever committed to a public repo, treat it as compromised: rotate it (7.3)
 first; deleting the commit afterwards does not un-leak it.
 
+**`main` is protected** (set once after the initial push): nobody can push to it directly,
+including you; force-pushes and deleting the branch are blocked; every change goes through a
+pull request and is squash-merged (the only merge style enabled), and the branch is deleted
+after the merge. The day-to-day flow is:
+
+```bash
+git switch -c fix/<short-desc>       # or feat/..., chore/...
+# ...change, commit...
+git push -u origin HEAD
+gh pr create --fill                  # then merge the PR on GitHub (squash)
+```
+
+No status check is required yet, because there is no CI workflow; add the check to the
+protection rule when CI exists, or the PR could never satisfy it.
+
 ## Part 4. Prepare the Pi
 
 1. **Flash a fresh SD card** with Raspberry Pi OS Lite using Raspberry Pi Imager. In the
@@ -452,9 +467,9 @@ sign says **PLAN ENDED**; when none is active, **NO ACTIVE PLAN**.
 
 ### 7.2 Maintenance mode: update the code, or change config, keys or the unit file
 
-Code changes are made on your dev machine and pushed to GitHub (`git push`); nothing is ever
-edited on the Pi. The Pi's root filesystem is read-only, so turn the overlay off, pull (or edit
-the config), turn it back on:
+Code changes are made on your dev machine and merged to `main` through a pull request (3.2);
+nothing is ever edited on the Pi. The Pi's root filesystem is read-only, so turn the overlay
+off, pull (or edit the config), turn it back on:
 
 ```bash
 # 1. Overlay off (boot partition first) *(pi)*
